@@ -11,7 +11,10 @@ export const metadata = {
 
 export default function ReformasCodigoCivil2024() {
   return (
-    <main className="py-16 sm:py-20">
+    <main className="historical-blog-article py-16 sm:py-20">
+      <noscript>
+        <style>{".historical-blog-article .opacity-0 { opacity: 1; translate: none; }"}</style>
+      </noscript>
       <article className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
         {/* Back Button */}
         <ScrollReveal>
