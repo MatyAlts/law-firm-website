@@ -1,13 +1,47 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { cache, Suspense, use } from "react"
 import { ArrowUpRight } from "lucide-react"
 import architecture from "@/design-system/assets/architecture.jpg"
 import { ContactLinks } from "@/components/contact-links"
 import { PracticeList } from "@/components/practice-list"
+import { blogArticlePath, formatBlogDate, readPublicArticle, readPublicCatalog } from "@/lib/api/public-blog"
 import { contact, site } from "@/lib/site-identity"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
+
+const featuredArticleSlug = "fallo-consumo"
+
+const readFeaturedBlogArticle = cache(async () => {
+  const [catalog, article] = await Promise.all([
+    readPublicCatalog(),
+    readPublicArticle(featuredArticleSlug),
+  ])
+
+  if (
+    catalog.kind !== "found" ||
+    article.kind !== "found" ||
+    !catalog.value.some((post) => post.slug === featuredArticleSlug)
+  ) return null
+
+  return article.value
+})
+
+function FeaturedBlogArticle() {
+  const post = use(readFeaturedBlogArticle())
+  if (!post) return null
+
+  return (
+    <div className="entry">
+      <time className="entry-meta" dateTime={post.createdAt}>{formatBlogDate(post.createdAt)}</time>
+      <h3>{post.title}</h3>
+      <Link className="text-link" href={blogArticlePath(post.slug)} prefetch={false}>
+        Leer artículo <ArrowUpRight strokeWidth={1.65} aria-hidden="true" />
+      </Link>
+    </div>
+  )
+}
 
 export default function HomePage() {
   return (
@@ -51,13 +85,9 @@ export default function HomePage() {
           </article>
           <article className="journal" aria-labelledby="blog-titulo">
             <h2 id="blog-titulo">Blog</h2>
-            <div className="entry">
-              <time className="entry-meta" dateTime="2025-10-28">28 de octubre de 2025</time>
-              <h3>Fallo consumo</h3>
-              <Link className="text-link" href="/blog/fallo-consumo" prefetch={false}>
-                Leer artículo <ArrowUpRight strokeWidth={1.65} aria-hidden="true" />
-              </Link>
-            </div>
+            <Suspense fallback={null}>
+              <FeaturedBlogArticle />
+            </Suspense>
           </article>
         </div>
       </section>
