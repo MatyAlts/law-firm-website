@@ -1,0 +1,275 @@
+{
+  "version": 5,
+  "step": "done",
+  "owner": "active-orchestrator",
+  "foundation": {
+    "version": 1,
+    "approved_on": "2026-12-12",
+    "order": [
+      "discovery",
+      "kb",
+      "find-skill",
+      "visual-design",
+      "roadmap",
+      "task-management",
+      "agents"
+    ],
+    "phases": {
+      "discovery": {
+        "variant": "existing-sources",
+        "status": "done",
+        "requires": [],
+        "outputs": [
+          "discovery/discovery.md"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "kb": {
+        "variant": "import",
+        "status": "done",
+        "requires": [
+          "discovery"
+        ],
+        "outputs": [
+          "knowledge-base/01_vision_y_objetivos.md",
+          "knowledge-base/02_descripcion_general.md",
+          "knowledge-base/03_actores_y_roles.md",
+          "knowledge-base/04_modelo_de_datos.md",
+          "knowledge-base/05_reglas_de_negocio.md",
+          "knowledge-base/06_funcionalidades.md",
+          "knowledge-base/07_flujos_principales.md",
+          "knowledge-base/08_arquitectura_propuesta.md",
+          "knowledge-base/09_decisiones_y_supuestos.md",
+          "knowledge-base/10_preguntas_abiertas.md",
+          "knowledge-base/README.md"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "find-skill": {
+        "variant": "install-selected",
+        "status": "done",
+        "requires": [],
+        "outputs": [
+          ".agents/skills/impeccable/SKILL.md"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "visual-design": {
+        "variant": "system-and-mockups",
+        "status": "done",
+        "requires": [
+          "kb",
+          "find-skill"
+        ],
+        "outputs": [
+          "design-system/README.md",
+          "design-system/brand.md",
+          "design-system/brand.js",
+          "design-system/tokens.css",
+          "design-system/components.html",
+          "design-system/assets/logo.svg",
+          "design-system/previews/mobile.png",
+          "design-system/previews/desktop.png",
+          "design-system/assets/architecture.jpg",
+          "design-system/assets/fonts/geist-LICENSE.txt",
+          "design-system/assets/fonts/geist.woff2",
+          "design-system/assets/fonts/playfair-display-LICENSE.txt",
+          "design-system/assets/fonts/playfair-display.woff2"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "roadmap": {
+        "variant": "local-markdown",
+        "status": "done",
+        "requires": [
+          "kb",
+          "visual-design"
+        ],
+        "outputs": [
+          "CHANGES.md"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "task-management": {
+        "variant": "local",
+        "status": "done",
+        "requires": [
+          "roadmap"
+        ],
+        "outputs": [
+          ".active-stack/roadmap.json"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "agents": {
+        "variant": "generate",
+        "status": "done",
+        "requires": [
+          "kb",
+          "roadmap",
+          "task-management"
+        ],
+        "outputs": [
+          "AGENTS.md"
+        ],
+        "decided_on": "2026-12-12"
+      },
+      "team-mode": {
+        "status": "skipped",
+        "requires": [],
+        "outputs": [],
+        "decided_on": "2026-12-12"
+      },
+      "memory-policy": {
+        "status": "skipped",
+        "requires": [],
+        "outputs": [],
+        "decided_on": "2026-12-12"
+      },
+      "registry": {
+        "status": "skipped",
+        "requires": [],
+        "outputs": [],
+        "decided_on": "2026-12-12"
+      }
+    }
+  },
+  "discovery": {
+    "created_by": "discovery-research",
+    "sources": [
+      "https://www.belmontesalafia.com/blog",
+      "https://www.belmontesalafia.com/blog/fallo-consumo",
+      "https://www.belmontesalafia.com/blog/reformas-codigo-civil-2024",
+      "https://www.belmontesalafia.com/sitemap.xml"
+    ],
+    "competitors": [],
+    "problema": "El sitio necesita representar exclusivamente a Natalia Lucero Salafia y facilitar el acceso a su contacto, sus certificados y el blog.",
+    "usuarios": [
+      "Visitantes públicos",
+      "Natalia como responsable editorial",
+      "Operadores autorizados del panel"
+    ],
+    "casos_de_uso": [
+      "Consultar áreas y contactar",
+      "Leer sobre credenciales y abrir PDF",
+      "Leer publicaciones",
+      "Gestionar el blog"
+    ],
+    "funcionalidades_necesarias": [
+      "Identidad NLS",
+      "Certificados con PDF y texto",
+      "Correo y teléfono de Natalia",
+      "Blog con catálogo, autoría e indexación coherentes"
+    ],
+    "funcionalidades_opcionales": [
+      "Retrato profesional autorizado",
+      "Búsqueda y filtros según volumen de publicaciones"
+    ],
+    "reglas_de_negocio": [
+      "Datos de credenciales respaldados por sus fuentes",
+      "Autoría confirmada por entrada",
+      "Conservar acceso a enlaces de publicaciones vigentes"
+    ],
+    "integraciones": [
+      "Next.js con API de blog y PostgreSQL",
+      "Enlaces directos a correo, teléfono y PDF"
+    ],
+    "restricciones": [
+      "Paleta existente",
+      "Móvil, teclado y movimiento reducido",
+      "Seguimiento local y mockups previos a la implementación"
+    ],
+    "riesgos": [
+      "Referencias históricas a BLS",
+      "Rutas de blog incoherentes",
+      "Datos personales presentes en PDF",
+      "Dos implementaciones de backend en el repositorio"
+    ],
+    "preguntas_abiertas": [
+      "PDF y orden de certificados",
+      "Vigencia y autoría editorial del archivo",
+      "Retrato disponible y autorizado"
+    ],
+    "sources_checked_on": "2026-12-12",
+    "path": "discovery/discovery.md"
+  },
+  "kb": {
+    "created_by": "kb-creator",
+    "source": "ingest",
+    "files": [
+      "knowledge-base/01_vision_y_objetivos.md",
+      "knowledge-base/02_descripcion_general.md",
+      "knowledge-base/03_actores_y_roles.md",
+      "knowledge-base/04_modelo_de_datos.md",
+      "knowledge-base/05_reglas_de_negocio.md",
+      "knowledge-base/06_funcionalidades.md",
+      "knowledge-base/07_flujos_principales.md",
+      "knowledge-base/08_arquitectura_propuesta.md",
+      "knowledge-base/09_decisiones_y_supuestos.md",
+      "knowledge-base/10_preguntas_abiertas.md",
+      "knowledge-base/README.md"
+    ],
+    "discovery": {
+      "problem": "Representar a Natalia Lucero Salafia y facilitar el acceso a su contacto, sus certificados y su blog.",
+      "system_type": "web_app",
+      "domain": "Servicios jurídicos y publicación editorial",
+      "scale": "public_multi_user",
+      "stack": "Next.js 16, React 19, Tailwind CSS 4, Java 17, Spring Boot, PostgreSQL",
+      "needs_infra": true
+    }
+  },
+  "skills": {
+    "recommended": [
+      {
+        "name": "impeccable",
+        "source": "https://github.com/pbakaus/impeccable",
+        "fit": "Dirección editorial, auditoría visual y movimiento"
+      }
+    ],
+    "installed": [
+      {
+        "name": "impeccable",
+        "scope": "project",
+        "agent": "codex",
+        "path": ".agents/skills/impeccable",
+        "source": "https://github.com/pbakaus/impeccable",
+        "revision": "d5d8b7526ed8818e8715ae446ed60dc3d949c900"
+      }
+    ]
+  },
+  "visual_design": {
+    "created_by": "design-system",
+    "mode": "system-and-mockups",
+    "status": "approved",
+    "revision": 3,
+    "path": "design-system/README.md",
+    "preview": {
+      "status": "rendered",
+      "on": "2026-12-12",
+      "paths": [
+        "design-system/previews/mobile.png",
+        "design-system/previews/desktop.png"
+      ]
+    },
+    "approved_on": "2026-12-12",
+    "approved_by": "user"
+  },
+  "roadmap": {
+    "created_by": "roadmap-generator",
+    "source": "CHANGES.md",
+    "changes_file": "CHANGES.md",
+    "changes": [
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04"
+    ]
+  },
+  "agents": {
+    "created_by": "agent-instruction",
+    "files": [
+      "AGENTS.md"
+    ],
+    "reglas_applied": []
+  }
+}

@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { fetchApi } from "@/lib/api/fetch"
 import type { BlogPost } from "@/lib/api/types"
+import { site } from "@/lib/site-identity"
 
 export const metadata: Metadata = {
   title: "Blog Jurídico",
   description: "Artículos, análisis de jurisprudencia y novedades del derecho argentino. Actualidad legal en derecho de familia, civil y laboral.",
   openGraph: {
-    title: "Blog Jurídico | Belmonte, Lucero Salafia",
+    title: `Blog Jurídico | ${site.name}`,
+    siteName: site.name,
     description: "Análisis legal, jurisprudencia y novedades del derecho en Argentina.",
     url: "https://www.belmontesalafia.com/blog",
   },

@@ -14,6 +14,9 @@ const nextConfig = {
     unoptimized: false,
     remotePatterns: [],
   },
+  async redirects() {
+    return [{ source: "/nosotros", destination: "/certificados", permanent: true }];
+  },
 }
 
 export default nextConfig

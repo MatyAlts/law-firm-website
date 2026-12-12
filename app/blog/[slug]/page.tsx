@@ -7,6 +7,7 @@ import ScrollReveal from "@/components/scroll-reveal"
 import { Button } from "@/components/ui/button"
 import { fetchApi } from "@/lib/api/fetch"
 import type { BlogPost } from "@/lib/api/types"
+import { site } from "@/lib/site-identity"
 
 export const revalidate = 0
 
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       keywords: [post.title, "derecho", "abogados Mendoza", "blog jurídico", "legislación argentina"],
       openGraph: {
         title: post.title,
+        siteName: site.name,
         description: post.summary,
         url: `https://www.belmontesalafia.com/blog/${post.slug}`,
         type: "article",
@@ -110,7 +112,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="mt-16 rounded-lg bg-muted p-8 text-center">
             <h3 className="mb-4 text-2xl font-serif font-bold text-foreground">¿Necesita asesoramiento legal?</h3>
             <p className="mb-6 text-card-foreground">
-              Nuestro equipo está disponible para ayudarle con su consulta jurídica
+              Podés contactar a Natalia Lucero Salafia para una consulta jurídica.
             </p>
             <Button asChild size="lg">
               <Link href="/contacto">Solicitar Consulta</Link>

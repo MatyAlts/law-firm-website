@@ -1,0 +1,56 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("assets/fonts/playfair-display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/geist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --wine: #4d1616;
+  --navy: #243b55;
+  --gold: #cba135;
+  --canvas: #f5f5f5;
+  --white: #ffffff;
+  --gray: #b0b0b0;
+  --gray-soft: #e8e8e8;
+  --gray-ink: #6b6b6b;
+  --border: #d4d4d4;
+  --ink: var(--wine);
+  --link: var(--navy);
+  --focus: var(--navy);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --display-size: clamp(3.05rem, 6vw, 5.5rem);
+  --heading-size: clamp(2.3rem, 4.05vw, 3.85rem);
+  --copy-size: clamp(1rem, 1.5vw, 1.15rem);
+  --inset: clamp(1rem, 4.45vw, 4rem);
+  --section-space: clamp(3.6rem, 7.1vw, 7rem);
+  --content-width: 94rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --radius-control: 0.125rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-feedback: 160ms;
+  --motion-panel: 270ms;
+  --motion-intro: 620ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-feedback: 80ms;
+    --motion-panel: 0ms;
+    --motion-intro: 0ms;
+  }
+}

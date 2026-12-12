@@ -1,3 +1,4 @@
+import { contact, site } from "@/lib/site-identity"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Shield } from "lucide-react"
 
@@ -28,13 +29,13 @@ export default function PoliticaPrivacidadPage() {
                 </p>
                 <div className="space-y-2">
                   <p>
-                    <strong>Responsable:</strong> Estudio Jurídico Belmonte - Lucero - Salafia
+                    <strong>Responsable:</strong> {site.name}
                   </p>
                   <p>
                     <strong>Domicilio:</strong> Colon 165 4° Piso Oficina A, Ciudad, Mendoza, Argentina
                   </p>
                   <p>
-                    <strong>Email:</strong> natal00203@gmail.com
+                    <strong>Email:</strong> {site.email}
                   </p>
                   <p>
                     <strong>Finalidad:</strong> Prestación de servicios jurídicos y atención de consultas
@@ -109,7 +110,7 @@ export default function PoliticaPrivacidadPage() {
                 <p>El tratamiento de sus datos personales se basa en:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
-                    <strong>Consentimiento:</strong> Al utilizar nuestros formularios de contacto o solicitar nuestros
+                    <strong>Consentimiento:</strong> Al utilizar los canales de contacto del sitio o solicitar nuestros
                     servicios
                   </li>
                   <li>
@@ -211,8 +212,8 @@ export default function PoliticaPrivacidadPage() {
                 </ul>
                 <p className="mt-4">
                   Para ejercer estos derechos, puede enviarnos un email a{" "}
-                  <a href="mailto:natal00203@gmail.com" className="text-primary hover:underline">
-                    natal00203@gmail.com
+                  <a href={contact.emailHref} className="text-primary hover:underline">
+                    {site.email}
                   </a>{" "}
                   o comunicarse a nuestras oficinas.
                 </p>
@@ -310,14 +311,14 @@ export default function PoliticaPrivacidadPage() {
                 <div className="space-y-2 mt-4">
                   <p>
                     <strong>Email:</strong>{" "}
-                    <a href="mailto:natal00203@gmail.com" className="text-primary hover:underline">
-                      natal00203@gmail.com
+                    <a href={contact.emailHref} className="text-primary hover:underline">
+                      {site.email}
                     </a>
                   </p>
                   <p>
                     <strong>Teléfono:</strong>{" "}
-                    <a href="tel:+542612071333" className="text-primary hover:underline">
-                      +54 261 207 1333
+                    <a href={contact.phoneHref} className="text-primary hover:underline">
+                      {site.phone}
                     </a>
                   </p>
                   <p>

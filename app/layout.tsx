@@ -1,68 +1,44 @@
-import type React from "react"
+import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
-import { Playfair_Display } from "next/font/google"
-import "./globals.css"
 import { Suspense } from "react"
-import { PageTransition } from "@/components/page-transition"
 import { ConditionalLayout } from "@/components/conditional-layout"
+import { site } from "@/lib/site-identity"
+import "./globals.css"
+import "./public-site.css"
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-})
+const siteTitle = `${site.name} | Abogada en Mendoza`
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.belmontesalafia.com'),
-  title: {
-    default: "Belmonte, Lucero Salafia | Estudio Jurídico en Mendoza",
-    template: "%s | Belmonte, Lucero Salafia"
-  },
-  description:
-    "Estudio jurídico especializado en derecho de familia, civil y laboral en Mendoza, Argentina. Compromiso, ética y resultados.",
+  metadataBase: new URL(site.url),
+  title: { default: siteTitle, template: `%s | ${site.name}` },
+  description: site.description,
   keywords: [
     "abogados Mendoza",
-    "estudio jurídico Mendoza",
+    "asesoría legal Mendoza",
     "derecho de familia Mendoza",
     "derecho civil Mendoza",
     "derecho laboral Mendoza",
-    "abogados Argentina",
-    "asesoría legal Mendoza",
     "divorcio Mendoza",
     "sucesiones Mendoza",
-    "contratos Mendoza"
+    "contratos Mendoza",
   ],
-  authors: [{ name: "Belmonte, Lucero Salafia" }],
-  creator: "Belmonte, Lucero Salafia",
-  publisher: "Belmonte, Lucero Salafia",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  creator: site.name,
+  publisher: site.name,
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
-    type: 'website',
-    locale: 'es_AR',
-    url: 'https://www.belmontesalafia.com',
-    siteName: 'Belmonte, Lucero Salafia',
-    title: 'Belmonte, Lucero Salafia | Estudio Jurídico en Mendoza',
-    description: 'Estudio jurídico especializado en derecho de familia, civil y laboral en Mendoza, Argentina.',
-    images: [
-      {
-        url: '/images/colegio-abogados-logo.svg',
-        width: 1200,
-        height: 630,
-        alt: 'Belmonte, Lucero Salafia - Estudio Jurídico',
-      },
-    ],
+    type: "website",
+    locale: "es_AR",
+    siteName: site.name,
+    title: siteTitle,
+    description: site.description,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Belmonte, Lucero Salafia | Estudio Jurídico en Mendoza',
-    description: 'Estudio jurídico especializado en derecho de familia, civil y laboral en Mendoza, Argentina.',
-    images: ['/images/colegio-abogados-logo.svg'],
+    card: "summary_large_image",
+    title: siteTitle,
+    description: site.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -70,104 +46,42 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   icons: {
-    icon: [
-      {
-        url: "/images/colegio-abogados-logo.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: [
-      {
-        url: "/images/colegio-abogados-logo.svg",
-        type: "image/svg+xml",
-      },
-    ],
-  },
-  verification: {
-    google: 'your-google-verification-code', // Reemplazar con el código de Google Search Console
+    icon: [{ url: site.logo, type: "image/svg+xml" }],
+    apple: [{ url: site.logo, type: "image/svg+xml" }],
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LegalService",
-    "name": "Belmonte, Lucero Salafia",
-    "image": "https://www.belmontesalafia.com/images/colegio-abogados-logo.svg",
-    "@id": "https://www.belmontesalafia.com",
-    "url": "https://www.belmontesalafia.com",
-    "telephone": ["+54 261 207 1333", "+54 261 271 2200"],
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Colon 165 4° Piso Oficina A",
-      "addressLocality": "Mendoza",
-      "addressRegion": "Mendoza",
-      "postalCode": "5500",
-      "addressCountry": "AR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -32.8895,
-      "longitude": -68.8458
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
-        "opens": "09:00",
-        "closes": "20:00"
-      }
-    ],
-    "sameAs": [],
-    "areaServed": {
-      "@type": "City",
-      "name": "Mendoza"
-    },
-    "description": "Estudio jurídico especializado en derecho de familia, civil y laboral en Mendoza, Argentina. Compromiso, ética y resultados.",
-    "email": "natal00203@gmail.com",
-    "slogan": "Compromiso, ética y resultados",
-    "knowsAbout": [
-      "Derecho de Familia",
-      "Divorcios",
-      "Sucesiones",
-      "Accidentes de Tránsito",
-      "Daños y Perjuicios",
-      "Derecho Laboral",
-      "Derecho Civil",
-      "Defensa del Consumidor"
-    ]
-  }
+const legalService = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": site.url,
+  name: site.name,
+  url: site.url,
+  image: new URL(site.logo, site.url).href,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  areaServed: { "@type": "City", name: "Mendoza" },
+}
 
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(legalService) }}
         />
       </head>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${playfair.variable} antialiased`}>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <Suspense fallback={<div>Cargando...</div>}>
-          <ConditionalLayout>
-            <PageTransition>{children}</PageTransition>
-          </ConditionalLayout>
+          <ConditionalLayout>{children}</ConditionalLayout>
         </Suspense>
       </body>
     </html>

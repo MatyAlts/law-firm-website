@@ -1,20 +1,15 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next"
+import { site } from "@/lib/site-identity"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Belmonte, Lucero Salafia - Estudio Jurídico',
-    short_name: 'BLS Estudio Jurídico',
-    description: 'Estudio jurídico especializado en derecho de familia, civil y laboral en Mendoza, Argentina.',
-    start_url: '/',
-    display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#1a1a1a',
-    icons: [
-      {
-        src: '/images/colegio-abogados-logo.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
-      },
-    ],
+    name: site.name,
+    short_name: site.shortName,
+    description: site.description,
+    start_url: "/",
+    display: "standalone",
+    background_color: "#f5f5f5",
+    theme_color: "#4d1616",
+    icons: [{ src: site.logo, sizes: "any", type: "image/svg+xml" }],
   }
 }
