@@ -34,8 +34,8 @@ public class BlogController {
     }
 
     @GetMapping("/slug/{slug}")
-    public BlogPost getBlogBySlug(@PathVariable String slug) {
-        return blogService.getBySlug(slug);
+    public ResponseEntity<BlogPost> getBlogBySlug(@PathVariable String slug) {
+        return ResponseEntity.of(blogService.findBySlug(slug));
     }
 
     @GetMapping("/{id}")

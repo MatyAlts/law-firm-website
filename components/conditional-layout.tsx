@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
 import { PageTransition } from "@/components/page-transition"
 
-const redesignedPages = new Set(["/", "/areas", "/certificados", "/contacto"])
+const redesignedPages = new Set(["/", "/areas", "/blog", "/certificados", "/contacto"])
 
 export function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -13,7 +13,8 @@ export function ConditionalLayout({ children }: { children: React.ReactNode }) {
     return <PageTransition>{children}</PageTransition>
   }
 
-  const redesigned = redesignedPages.has(pathname)
+  const blogArticle = pathname.startsWith("/blog/") && pathname !== "/blog/reformas-codigo-civil-2024"
+  const redesigned = redesignedPages.has(pathname) || blogArticle
   return (
     <div className="public-site">
       {redesigned && <a className="skip" href="#contenido">Ir al contenido</a>}

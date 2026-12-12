@@ -1,124 +1,104 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, Calendar } from "lucide-react"
-import type { Metadata } from "next"
+import { ArrowUpRight } from "lucide-react"
 
-import ScrollReveal from "@/components/scroll-reveal"
-import { Button } from "@/components/ui/button"
-import { fetchApi } from "@/lib/api/fetch"
-import type { BlogPost } from "@/lib/api/types"
+import { blogArticlePath, formatBlogDate, readPublicArticle } from "@/lib/api/public-blog"
 import { site } from "@/lib/site-identity"
 
-export const revalidate = 0
+import { ArticleState, BlogReturnLink } from "./article-state"
+
+type ArticlePageProps = { params: Promise<{ slug: string }> }
 
 interface Section {
   title: string
   content: string
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params
-  
-  try {
-    const post = await fetchApi<BlogPost>(`/blogs/slug/${slug}`, { skipAuth: true })
-    
+  const article = await readPublicArticle(slug)
+
+  if (article.kind !== "found") {
     return {
+      title: article.kind === "missing" ? "Artículo no encontrado" : "Artículo temporalmente indisponible",
+      robots: { index: false, follow: true },
+      creator: null,
+    }
+  }
+
+  const post = article.value
+  const authors = post.authorName ? [post.authorName] : undefined
+
+  return {
+    title: post.title,
+    description: post.summary,
+    creator: post.authorName ?? null,
+    authors: authors?.map((name) => ({ name })),
+    alternates: { canonical: blogArticlePath(post.slug) },
+    openGraph: {
       title: post.title,
       description: post.summary,
-      keywords: [post.title, "derecho", "abogados Mendoza", "blog jurídico", "legislación argentina"],
-      openGraph: {
-        title: post.title,
-        siteName: site.name,
-        description: post.summary,
-        url: `https://www.belmontesalafia.com/blog/${post.slug}`,
-        type: "article",
-        publishedTime: post.createdAt,
-        modifiedTime: post.updatedAt || post.createdAt,
-        authors: ["Belmonte, Lucero Salafia"],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: post.title,
-        description: post.summary,
-      },
-    }
-  } catch (error) {
-    return {
-      title: "Artículo no encontrado",
-      description: "El artículo que buscas no está disponible",
-    }
+      siteName: site.name,
+      locale: "es_AR",
+      url: blogArticlePath(post.slug),
+      type: "article",
+      publishedTime: post.createdAt,
+      modifiedTime: post.updatedAt,
+      authors,
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.summary, images: ["/opengraph-image"] },
   }
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params }: ArticlePageProps) {
   const { slug } = await params
-  let post: BlogPost | null = null
+  const article = await readPublicArticle(slug)
 
-  try {
-    post = await fetchApi<BlogPost>(`/blogs/slug/${slug}`, { skipAuth: true })
-  } catch (error) {
-    notFound()
+  if (article.kind === "missing") notFound()
+
+  if (article.kind === "unavailable") {
+    return (
+      <ArticleState
+        title="No pudimos cargar este artículo."
+        copy="El contenido está temporalmente indisponible. Podés volver a intentar."
+        retryHref={blogArticlePath(slug)}
+      />
+    )
   }
 
-  if (!post) {
-    notFound()
-  }
-
+  const post = article.value
   const sections = parseContent(post.content)
 
   return (
-    <main className="py-16 sm:py-20">
-      <article className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <Link href="/blog">
-            <Button variant="ghost" className="mb-8 gap-2 hover:bg-transparent">
-              <ArrowLeft className="h-4 w-4" />
-              Volver al Blog
-            </Button>
-          </Link>
-        </ScrollReveal>
-
-        <ScrollReveal delay={0.1}>
-          <header className="mb-12">
-            <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-              <Calendar className="h-4 w-4" />
-              <time>
-                {new Date(post.createdAt).toLocaleDateString("es-AR", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-            </div>
-            <h1 className="mb-6 text-balance text-4xl font-serif font-bold text-foreground sm:text-5xl">{post.title}</h1>
-            <p className="text-pretty text-xl leading-relaxed text-card-foreground">{post.summary}</p>
+    <main id="contenido" className="public-screen" tabIndex={-1}>
+      <article className="frame blog-reading" aria-labelledby="article-title">
+        <BlogReturnLink />
+        <div>
+          <header className="article-heading page-title">
+            <time dateTime={post.createdAt}>{formatBlogDate(post.createdAt)}</time>
+            <h1 id="article-title">{post.title}</h1>
+            <p className="article-lead">{post.summary}</p>
+            {post.authorName && <p className="article-byline">{post.authorName}</p>}
           </header>
-        </ScrollReveal>
-
-        <div className="prose prose-lg max-w-none">
-          {sections.map((section, index) => (
-            <ScrollReveal key={index} delay={0.1 * (index + 2)}>
-              <section className="mb-8">
-                {section.title && (
-                  <h2 className="mb-4 text-2xl font-serif font-bold text-foreground">{section.title}</h2>
-                )}
-                <div className="whitespace-pre-wrap leading-relaxed text-card-foreground">{section.content}</div>
-              </section>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <ScrollReveal delay={0.3}>
-          <div className="mt-16 rounded-lg bg-muted p-8 text-center">
-            <h3 className="mb-4 text-2xl font-serif font-bold text-foreground">¿Necesita asesoramiento legal?</h3>
-            <p className="mb-6 text-card-foreground">
-              Podés contactar a Natalia Lucero Salafia para una consulta jurídica.
-            </p>
-            <Button asChild size="lg">
-              <Link href="/contacto">Solicitar Consulta</Link>
-            </Button>
+          {sections.length > 0 && (
+            <div className="article-body">
+              {sections.map((section, index) => (
+                <div className="article-section" key={index}>
+                  {section.title && <h2>{section.title}</h2>}
+                  {section.content.split(/\n[^\S\n]*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex}>{paragraph}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="article-footer">
+            <Link className="text-link" href="/contacto">
+              Contactar a Natalia <ArrowUpRight aria-hidden="true" />
+            </Link>
           </div>
-        </ScrollReveal>
+        </div>
       </article>
     </main>
   )

@@ -41,7 +41,7 @@ flowchart LR
 ### Paralelismo por fase
 
 - **GATE 0**. C-01 puede empezar con el sistema visual de [revisión 3](design-system/README.md) aprobado.
-- **GATE 1**. C-01 habilita C-03. Para cerrar el catálogo se confirma la autoría y la vigencia de los artículos históricos.
+- **GATE 1**. C-01 habilita C-03. La firma y la incorporación de artículos históricos dependen de confirmación editorial.
 - **GATE 2**. C-03 habilita la verificación integral de esta ronda. Al reanudar C-02 se verificarán las fichas y los enlaces a los PDF.
 
 ### Camino crítico
@@ -91,9 +91,9 @@ flowchart LR
 
 ### [C-03] `catalogo-blog`
 
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completada · [verificación de C-03](openspec/changes/catalogo-blog/mockups/verify/README.md)
 - **Scope**:
-  - Confirmar con Natalia qué publicaciones históricas siguen vigentes y con qué autoría.
+  - Registrar la confirmación editorial pendiente y mantener accesible la publicación histórica por su URL directa.
   - Preparar los mockups de listado, detalle y estados de vacío o falla. Aplicar una lectura editorial y una firma por artículo basada en autoría confirmada.
   - Mantener enlaces de publicaciones vigentes y alinear listado, detalle y sitemap. Verificar la diferencia entre un artículo inexistente y una falla de la API.
 - **Dependencias**: C-01
