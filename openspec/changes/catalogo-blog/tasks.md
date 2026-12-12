@@ -14,4 +14,4 @@
 
 - [x] 3.1 Aplicar los mockups al listado, detalle y estados, respetar el contenido y las atribuciones confirmadas y revisar las dos URLs existentes.
 - [x] 3.2 Guardar la [comparación y las capturas de las seis vistas](mockups/verify/README.md) con los mockups aprobados a 390 × 844 y 1440 × 900. Probar foco, teclado, movimiento reducido, consola, red y reintentos.
-- [ ] 3.3 Registrar la verificación y el resultado en el [roadmap](../../../CHANGES.md). Verificar el PR con base `new-design` y su alcance antes de integrar.
+- [x] 3.3 Registrar la verificación y el resultado en el [roadmap](../../../CHANGES.md). Verificar el PR con base `new-design` y su alcance antes de integrar.
