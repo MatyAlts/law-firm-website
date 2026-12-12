@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { Suspense } from "react"
+import { cache, Suspense, use } from "react"
 import { ArrowUpRight } from "lucide-react"
 import architecture from "@/design-system/assets/architecture.jpg"
 import { ContactLinks } from "@/components/contact-links"
@@ -13,7 +13,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 const featuredArticleSlug = "fallo-consumo"
 
-async function FeaturedBlogArticle() {
+const readFeaturedBlogArticle = cache(async () => {
   const [catalog, article] = await Promise.all([
     readPublicCatalog(),
     readPublicArticle(featuredArticleSlug),
@@ -25,7 +25,13 @@ async function FeaturedBlogArticle() {
     !catalog.value.some((post) => post.slug === featuredArticleSlug)
   ) return null
 
-  const post = article.value
+  return article.value
+})
+
+function FeaturedBlogArticle() {
+  const post = use(readFeaturedBlogArticle())
+  if (!post) return null
+
   return (
     <div className="entry">
       <time className="entry-meta" dateTime={post.createdAt}>{formatBlogDate(post.createdAt)}</time>
