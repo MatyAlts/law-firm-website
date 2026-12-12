@@ -1,17 +1,15 @@
 import { NextResponse } from "next/server"
 
-import { fetchApi } from "@/lib/api/fetch"
-import type { BlogPost } from "@/lib/api/types"
+import { readPublicArticle } from "@/lib/api/public-blog"
 
-interface Params {
-  params: { slug: string }
-}
-
-export async function GET(_: Request, { params }: Params) {
-  try {
-    const blog = await fetchApi<BlogPost>(`/blogs/slug/${params.slug}`, { skipAuth: true })
-    return NextResponse.json(blog)
-  } catch (error) {
+export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const article = await readPublicArticle(slug)
+  if (article.kind === "missing") {
     return NextResponse.json({ error: "No encontrado" }, { status: 404 })
   }
+  if (article.kind === "unavailable") {
+    return NextResponse.json({ error: "Artículo temporalmente indisponible" }, { status: 503 })
+  }
+  return NextResponse.json(article.value)
 }

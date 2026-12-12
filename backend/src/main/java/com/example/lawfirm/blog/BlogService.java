@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -21,8 +22,8 @@ public class BlogService {
                 .toList();
     }
 
-    public BlogPost getBySlug(String slug) {
-        return blogPostRepository.findBySlug(slug).orElseThrow(() -> new IllegalArgumentException("Blog not found"));
+    public Optional<BlogPost> findBySlug(String slug) {
+        return blogPostRepository.findBySlug(slug);
     }
 
     public BlogPost getById(UUID id) {
