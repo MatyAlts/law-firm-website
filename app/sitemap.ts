@@ -1,7 +1,8 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { site } from '@/lib/site-identity'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://www.belmontesalafia.com'
+  const baseUrl = site.url
   
   // Fetch blogs from API for dynamic URLs
   let blogUrls: MetadataRoute.Sitemap = []
@@ -45,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${baseUrl}/nosotros`,
+      url: `${baseUrl}/certificados`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,

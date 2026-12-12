@@ -1,3 +1,4 @@
+import { site } from "@/lib/site-identity"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Scale } from "lucide-react"
 
@@ -26,16 +27,16 @@ export default function AvisoLegalPage() {
                 </p>
                 <div className="space-y-2">
                   <p>
-                    <strong>Denominación:</strong> Estudio Jurídico Belmonte - Lucero - Salafia
+                    <strong>Denominación:</strong> {site.name}
                   </p>
                   <p>
                     <strong>Dirección:</strong> Colon 165 4° Piso Oficina A, Ciudad, Mendoza, Argentina
                   </p>
                   <p>
-                    <strong>Email:</strong> natal00203@gmail.com | belmonteeliana@gmail.com
+                    <strong>Email:</strong> {site.email}
                   </p>
                   <p>
-                    <strong>Teléfono:</strong> +54 261 207 1333 | +54 261 271 2200
+                    <strong>Teléfono:</strong> {site.phone}
                   </p>
                   <p>
                     <strong>Inscripción:</strong> Colegio de Abogados y Procuradores de Mendoza
@@ -80,7 +81,7 @@ export default function AvisoLegalPage() {
                     El usuario no podrá realizar actividades que puedan dañar, inutilizar o sobrecargar el sitio web.
                   </li>
                   <li>
-                    Cualquier información confidencial compartida a través de los formularios de contacto será tratada
+                    Cualquier información confidencial compartida a través de los canales de contacto será tratada
                     con la máxima confidencialidad y protegida por el secreto profesional.
                   </li>
                 </ul>
@@ -94,7 +95,7 @@ export default function AvisoLegalPage() {
               <CardContent className="space-y-4 text-card-foreground">
                 <p>
                   Todos los contenidos de este sitio web (textos, imágenes, diseño gráfico, código fuente, logos,
-                  etc.) son propiedad del Estudio Jurídico Belmonte - Lucero - Salafia o de terceros que han
+                  etc.) pertenecen a sus respectivos titulares. El sitio puede incluir contenidos de terceros que han
                   autorizado su uso.
                 </p>
                 <p>
@@ -195,10 +196,10 @@ export default function AvisoLegalPage() {
                 </p>
                 <div className="space-y-2">
                   <p>
-                    <strong>Email:</strong> natal00203@gmail.com
+                    <strong>Email:</strong> {site.email}
                   </p>
                   <p>
-                    <strong>Teléfono:</strong> +54 261 207 1333
+                    <strong>Teléfono:</strong> {site.phone}
                   </p>
                   <p>
                     <strong>Dirección:</strong> Colon 165 4° Piso Oficina A, Ciudad, Mendoza, Argentina

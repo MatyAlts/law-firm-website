@@ -4,7 +4,7 @@ import { Calendar, ArrowLeft } from "lucide-react"
 import { ScrollReveal } from "@/components/scroll-reveal"
 
 export const metadata = {
-  title: "Nuevas reformas en el Código Civil: Lo que debe saber | BLS Estudio Jurídico",
+  title: "Nuevas reformas en el Código Civil: Lo que debe saber",
   description:
     "Análisis de las últimas modificaciones al Código Civil y Comercial de la Nación y su impacto en las relaciones familiares y patrimoniales.",
 }
@@ -288,8 +288,7 @@ export default function ReformasCodigoCivil2024() {
           <div className="mt-16 p-8 bg-card border border-border rounded-lg">
             <h3 className="text-2xl font-serif font-bold text-foreground mb-4">¿Necesita asesoramiento legal?</h3>
             <p className="text-card-foreground leading-relaxed mb-6">
-              Nuestro equipo de abogados especializados está disponible para ayudarle con cualquier consulta sobre las
-              reformas del Código Civil y su aplicación a su caso particular.
+              Podés contactar a Natalia Lucero Salafia para una consulta sobre tu caso.
             </p>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
               <Link href="/contacto">Solicitar consulta</Link>

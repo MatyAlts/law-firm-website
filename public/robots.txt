@@ -1,4 +1,4 @@
-# robots.txt for Belmonte, Lucero Salafia Estudio Jurídico
+# robots.txt para Natalia Lucero Salafia
 # https://www.belmontesalafia.com/robots.txt
 
 User-agent: *
