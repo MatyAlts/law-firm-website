@@ -121,6 +121,6 @@ flowchart LR
 ## Checklist de validación al cerrar
 
 - [x] Las pantallas se cotejaron con los mockups aprobados en móvil y escritorio. El informe detalla las diferencias menores.
-- [x] Se verificaron Contacto, Certificados sin documentos y los enlaces del blog con el catálogo disponible. El informe documenta el enlace fijo de Inicio cuando se retira el artículo.
+- [x] Se verificaron Contacto, Certificados sin documentos y los enlaces del blog. Inicio solo recomienda «Fallo consumo» cuando está disponible en el catálogo y en su URL de lectura.
 - [x] La navegación pública y los metadatos identifican a Natalia.
 - [x] Se comprobaron las rutas, el foco, la navegación por teclado y los estados de error.
