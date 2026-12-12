@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
-import { Suspense } from "react"
 import { ConditionalLayout } from "@/components/conditional-layout"
 import { site } from "@/lib/site-identity"
 import "./globals.css"
@@ -80,9 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
-        <Suspense fallback={<div>Cargando...</div>}>
-          <ConditionalLayout>{children}</ConditionalLayout>
-        </Suspense>
+        <ConditionalLayout>{children}</ConditionalLayout>
       </body>
     </html>
   )

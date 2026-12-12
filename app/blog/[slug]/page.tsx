@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 
 import { blogArticlePath, formatBlogDate, readPublicArticle } from "@/lib/api/public-blog"
@@ -55,7 +54,14 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
   const { slug } = await params
   const article = await readPublicArticle(slug)
 
-  if (article.kind === "missing") notFound()
+  if (article.kind === "missing") {
+    return (
+      <ArticleState
+        title="Artículo no encontrado."
+        copy="Revisá el enlace o elegí otra publicación desde el blog."
+      />
+    )
+  }
 
   if (article.kind === "unavailable") {
     return (
