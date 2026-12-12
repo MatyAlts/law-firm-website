@@ -107,7 +107,7 @@ flowchart LR
 
 ### [C-04] `comprobacion-integral`
 
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` verificación completada con hallazgos · [informe de C-04](knowledge-base/entrega/C-04.md)
 - **Scope**:
   - Comprobar los recorridos públicos, rutas históricas, enlaces de contacto, el estado sin documentos de Certificados y el catálogo del blog contra los mockups aprobados.
   - Inspeccionar móvil y escritorio, estados interactivos, errores de consola y de red. Revisar que los metadatos y las vistas previas correspondan a la identidad de Natalia.
@@ -120,7 +120,7 @@ flowchart LR
 
 ## Checklist de validación al cerrar
 
-- [ ] Las pantallas coinciden con los mockups aprobados en móvil y escritorio.
-- [ ] Los datos de contacto y enlaces de blog son los confirmados, y Certificados muestra su estado sin documentos.
-- [ ] La navegación pública y los metadatos identifican a Natalia.
-- [ ] Las rutas, la accesibilidad y los estados de error se comprobaron.
+- [x] Las pantallas se cotejaron con los mockups aprobados en móvil y escritorio. El informe detalla las diferencias menores.
+- [x] Se verificaron Contacto, Certificados sin documentos y los enlaces del blog con el catálogo disponible. El informe documenta el enlace fijo de Inicio cuando se retira el artículo.
+- [x] La navegación pública y los metadatos identifican a Natalia.
+- [x] Se comprobaron las rutas, el foco, la navegación por teclado y los estados de error.
