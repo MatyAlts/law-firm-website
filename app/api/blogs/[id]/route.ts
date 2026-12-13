@@ -1,28 +1,16 @@
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 
+import { readBlogResponse } from "@/lib/api/blog-read-response"
 import { getApiBaseUrl } from "@/lib/api/config"
-import type { BlogPost } from "@/lib/api/types"
 
 interface Params {
   params: Promise<{ id: string }>
 }
 
 export async function GET(_: Request, { params }: Params) {
-  try {
-    const { id } = await params
-    const baseUrl = getApiBaseUrl()
-    const response = await fetch(`${baseUrl}/api/blogs/${id}`)
-    
-    if (!response.ok) {
-      return NextResponse.json({ error: "No encontrado" }, { status: 404 })
-    }
-    
-    const blog = await response.json()
-    return NextResponse.json(blog)
-  } catch (error) {
-    return NextResponse.json({ error: "No encontrado" }, { status: 404 })
-  }
+  const { id } = await params
+  return readBlogResponse(`/blogs/${encodeURIComponent(id)}`, "No encontrado", 404)
 }
 
 export async function PUT(request: Request, { params }: Params) {

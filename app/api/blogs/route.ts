@@ -1,25 +1,11 @@
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 
+import { readBlogResponse } from "@/lib/api/blog-read-response"
 import { getApiBaseUrl } from "@/lib/api/config"
-import type { BlogPost } from "@/lib/api/types"
 
 export async function GET() {
-  try {
-    const baseUrl = getApiBaseUrl()
-    const response = await fetch(`${baseUrl}/api/blogs`, {
-      cache: "no-store",
-    })
-
-    if (!response.ok) {
-      return NextResponse.json({ error: "No se pudieron obtener los blogs" }, { status: 500 })
-    }
-
-    const blogs = await response.json()
-    return NextResponse.json(blogs)
-  } catch (error) {
-    return NextResponse.json({ error: "No se pudieron obtener los blogs" }, { status: 500 })
-  }
+  return readBlogResponse("/blogs", "No se pudieron obtener los blogs", 500)
 }
 
 export async function POST(request: Request) {
