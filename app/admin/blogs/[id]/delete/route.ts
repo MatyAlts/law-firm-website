@@ -2,7 +2,7 @@ import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 import { getApiBaseUrl } from "@/lib/api/config"
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const cookieStore = await cookies()
     const token = cookieStore.get("admin_token")?.value
@@ -11,8 +11,9 @@ export async function POST(request: Request, { params }: { params: { id: string 
       return NextResponse.json({ error: "No autorizado" }, { status: 401 })
     }
 
+    const { id } = await params
     const baseUrl = getApiBaseUrl()
-    const response = await fetch(`${baseUrl}/api/blogs/${params.id}`, {
+    const response = await fetch(`${baseUrl}/api/blogs/${id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",

@@ -5,13 +5,14 @@ import { getApiBaseUrl } from "@/lib/api/config"
 import type { BlogPost } from "@/lib/api/types"
 
 interface Params {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function GET(_: Request, { params }: Params) {
   try {
+    const { id } = await params
     const baseUrl = getApiBaseUrl()
-    const response = await fetch(`${baseUrl}/api/blogs/${params.id}`)
+    const response = await fetch(`${baseUrl}/api/blogs/${id}`)
     
     if (!response.ok) {
       return NextResponse.json({ error: "No encontrado" }, { status: 404 })
@@ -34,8 +35,9 @@ export async function PUT(request: Request, { params }: Params) {
       return NextResponse.json({ error: "No autorizado" }, { status: 401 })
     }
 
+    const { id } = await params
     const baseUrl = getApiBaseUrl()
-    const response = await fetch(`${baseUrl}/api/blogs/${params.id}`, {
+    const response = await fetch(`${baseUrl}/api/blogs/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -65,8 +67,9 @@ export async function DELETE(request: Request, { params }: Params) {
       return NextResponse.json({ error: "No autorizado" }, { status: 401 })
     }
 
+    const { id } = await params
     const baseUrl = getApiBaseUrl()
-    const response = await fetch(`${baseUrl}/api/blogs/${params.id}`, {
+    const response = await fetch(`${baseUrl}/api/blogs/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,
