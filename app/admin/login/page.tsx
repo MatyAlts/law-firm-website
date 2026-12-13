@@ -2,13 +2,14 @@
 
 import type React from "react"
 import { useState } from "react"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { Scale } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { site } from "@/lib/site-identity"
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -57,9 +58,9 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-2 text-center">
-            <Scale className="h-12 w-12 text-primary" />
+            <Image src={site.logo} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
             <h1 className="font-serif text-2xl font-bold text-primary">Panel de Administración</h1>
-            <p className="text-sm text-muted-foreground">Belmonte – Lucero – Salafia</p>
+            <p className="text-sm text-muted-foreground">{site.name}</p>
           </div>
           <Card>
             <CardHeader>
